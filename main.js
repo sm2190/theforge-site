@@ -63,11 +63,11 @@
   // ── Pricing: monthly / yearly toggle ───────────────────────────
   var PRICING = {
     monthly: {
-      iron:     { price: '$10', unit: '/month', sub: '14-day free trial in-app, then $10/mo.', pay: 'https://buy.stripe.com/dRmeVcctxdpS3db8CZasg00' },
+      iron:     { price: '$10', unit: '/month', sub: '14 days free in the app, no card. Then $10/mo if you stay.', pay: 'https://buy.stripe.com/dRmeVcctxdpS3db8CZasg00' },
       founding: { price: '$20', unit: '/month', sub: 'Locked in forever. The price disappears when the cohort closes.' }
     },
     yearly: {
-      iron:     { price: '$102', unit: '/year', sub: '15% off $120. 14-day free trial in-app.', pay: 'https://buy.stripe.com/00w28q0KP85yeVT5qNasg01' },
+      iron:     { price: '$102', unit: '/year', sub: '14 days free in the app, no card. Then $102/yr (15% off $120).', pay: 'https://buy.stripe.com/00w28q0KP85yeVT5qNasg01' },
       founding: { price: '$240', unit: '/year', sub: 'Year-long contract, pay in full or monthly. Locked in forever.' }
     }
   };
@@ -85,6 +85,9 @@
     var pay = document.querySelector('[data-pay="iron"]');
     // Pre-launch the button stays on the waitlist whichever cycle is picked.
     if (pay && d.iron.pay && !pay.hasAttribute('data-prelaunch')) pay.href = d.iron.pay;
+    // The small "pay on the web now" link always follows the cycle.
+    var payNow = document.querySelector('[data-pay-now="iron"]');
+    if (payNow && d.iron.pay) payNow.href = d.iron.pay;
   }
   var cycleOpts = document.querySelectorAll('.bt-opt');
   cycleOpts.forEach(function (o) {
@@ -108,14 +111,13 @@
   var PRELAUNCH = CTA_MODE === 'waitlist';
 
   if (CTA_MODE === 'signup') {
-    // The HTML already points at /start/ and /membership/ (works without JS);
-    // here the Iron plan card joins them and the cycle toggle leaves it alone.
+    // The main Iron button guides people to download the app (14 days free,
+    // no card). The cycle toggle leaves it alone. The small data-pay-now link
+    // is the honest web route (billed today) and follows the toggle.
     document.querySelectorAll('[data-pay]').forEach(function (a) {
-      a.setAttribute('href', 'start/');
+      a.setAttribute('href', 'get/');
       a.setAttribute('data-prelaunch', '');
-      a.textContent = 'Start 14 days free';
-      var note = a.nextElementSibling;
-      if (note && note.tagName === 'P') note.style.display = 'none';
+      a.textContent = 'Download the app: 14 days free';
     });
   } else if (PRELAUNCH) {
     // Waitlist mode: swap the sign-up band for the email form and point every

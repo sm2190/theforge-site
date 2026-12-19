@@ -53,7 +53,7 @@
   <main class="doc fx-doc">
     <a class="back" href="../">&larr; The Forge</a>
     <h1 class="split">Privacy Policy</h1>
-    <p class="updated">Last updated 21 October 2026</p>
+    <p class="updated">Last updated 17 November 2026</p>
 
     <div class="lede">
       <p>The short version: we collect what the app needs to work and nothing
@@ -76,8 +76,9 @@
     <p>When you sign in with Google or Apple we receive your email address and
     a unique identifier for your account. We never receive or store your
     password. You then choose a username, which other members of your Triad can
-    see. We also generate a referral code and store the date your account was
-    created, which is what determines your free-trial period.</p>
+    see. We store your brother or sister selection to match you with a Triad
+    of the same gender and review related reports. We also generate a referral
+    code and store when your trial first began to determine trial eligibility.</p>
 
     <h3>What you write in the app</h3>
     <p>The Forge is built around what you commit to, so most of what we store
@@ -107,9 +108,11 @@
     another member, we store the report so we can review it.</p>
 
     <h3>Payment information</h3>
-    <p>Subscriptions are handled by Stripe. <strong>We never see or store your
-    card details.</strong> We store only your subscription status, plan tier,
-    and billing period so the app knows whether your account is active.</p>
+    <p>Web payments are processed by Stripe. In-app purchases on iPhone are
+    processed by Apple. We and our subscription-management provider process
+    your account identifier, purchase history, transaction references and
+    subscription status to validate purchases, restore access and manage your
+    membership. <strong>We never see or store your card details.</strong></p>
 
     <h3>Notifications</h3>
     <p>If you enable notifications we store a push token for your device so we
@@ -142,6 +145,9 @@
     field and every image is masked, and the Creed, confession, community and
     proof screens are hidden entirely. Analytics are switched off in our
     development builds and are never used for advertising.</p>
+    <p>App analytics are on by default. You can switch them off at any time in
+    the app: Settings, then Share usage analytics (under the legal links). While it is off,
+    the app sends no usage events and no session replays from that device.</p>
 
     <h3>Waitlist</h3>
     <p>If you join the waitlist we store your email address so we can tell you
@@ -176,6 +182,7 @@
       <tr><td>Sending reminders you enabled</td><td>Your consent</td></tr>
       <tr><td>Reviewing reports and preventing abuse</td><td>Our legitimate interest in a safe service</td></tr>
       <tr><td>Anonymous website analytics</td><td>Our legitimate interest in understanding usage</td></tr>
+      <tr><td>App analytics and session replays</td><td>Our legitimate interest in fixing problems in the app; you can switch it off in Settings</td></tr>
     </table>
 
     <h2>5. Who we share it with</h2>
@@ -184,7 +191,9 @@
     under contract:</p>
     <ul>
       <li><strong>Supabase</strong>: database, authentication, and hosting</li>
-      <li><strong>Stripe</strong>: payment processing</li>
+      <li><strong>Stripe</strong>: web payment processing</li>
+      <li><strong>Apple and our subscription-management provider</strong>: App Store
+      purchases, purchase validation, restoration and subscription status</li>
       <li><strong>Expo</strong>: delivery of push notifications</li>
       <li><strong>Google and Apple</strong>: sign-in, only when you choose it</li>
       <li><strong>Resend</strong>: transactional email</li>
@@ -195,10 +204,13 @@
 
     <h2>6. How long we keep it</h2>
     <p>We keep your account data for as long as your account exists. When you
-    delete your account, your personal data is deleted. Some records may be
-    retained where we are legally required to keep them, such as payment records
-    for tax purposes. Anonymous website analytics are not tied to your account
-    and are retained in aggregate.</p>
+    delete your account, its personal data is deleted. We retain a limited
+    one-way identifier derived from your sign-in email and your original trial
+    date to prevent repeated free trials after account deletion. Payment
+    providers may retain transaction records for legal and billing obligations.
+    If you choose deletion at the end of an Apple subscription, your account
+    remains until that date. Anonymous website analytics are not tied to your
+    account and are retained in aggregate.</p>
 
     <h2>7. Your rights</h2>
     <p>You can:</p>
@@ -221,7 +233,7 @@
     app's security regularly and fix what we find.</p>
 
     <h2>9. Children</h2>
-    <p>The Forge is not directed at children under 13, and we do not knowingly
+    <p>The Forge is not intended for anyone under 16, and we do not knowingly
     collect their data. If you believe a child has given us personal
     information, contact us and we will delete it.</p>
 

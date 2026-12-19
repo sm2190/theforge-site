@@ -68,11 +68,22 @@
     <!-- Signed in -->
     <section id="stIn" hidden>
       <p class="kicker">YOU ARE IN</p>
+      <!-- Shown only when the visitor came for a gift (see start.js) -->
+      <article class="gift-card apply" id="giftNext" hidden style="margin:0 auto 22px;max-width:520px">
+        <i class="ti ti-gift" aria-hidden="true"></i>
+        <h3>Your gift application: 3 steps</h3>
+        <p>Gifts are applied for inside the app, on your phone. You do not need to do anything else on this website.</p>
+        <ol class="steps" style="margin:0">
+          <li><span><b>Download The Forge</b> from the store below.</span></li>
+          <li><span><b>Sign in with the same account</b> you just used.</span></li>
+          <li><span>On Home, tap the <b>gift icon</b> at the top right, choose <b>RECEIVE</b> and apply.</span></li>
+        </ol>
+      </article>
       <h1 class="disp">Your <span class="gold">14 days</span> start now.</h1>
       <div class="free-slab" role="text"><span>14 days free.</span> <span>No card.</span></div>
       <p class="page-lead">The clock runs from your first sign-in in the app, so no day is wasted while you download.</p>
       <div class="stores stores-lg">
-        <a class="store" id="iosBtn" href="../get/"><i class="ti ti-brand-apple" aria-hidden="true"></i><span><small>Download on the</small><b>App Store</b></span></a>
+        <a class="store" id="iosBtn" href="../get/"><i class="ti ti-brand-apple" aria-hidden="true"></i><span><small>iPhone: coming soon</small><b>App Store</b></span></a>
         <a class="store" id="androidBtn" href="../get/"><i class="ti ti-brand-google-play" aria-hidden="true"></i><span><small>Get it on</small><b>Google Play</b></span></a>
       </div>
       <ol class="steps">
@@ -90,7 +101,7 @@
         <h3>Can't afford it? Apply for a gift.</h3>
         <p class="gift-count" id="giftCount" aria-live="polite"></p>
         <p>The Forge should not be out of reach. Apply for a free month or year and you are matched in the order you applied, as gifts come in.</p>
-        <p style="margin-bottom:0"><b style="color:#fff">How:</b> sign up here, open the app, tap the gift icon at the top right of Home, choose RECEIVE and apply.</p>
+        <p style="margin-bottom:0"><b style="color:#fff">How:</b> <a href="#authBtns" style="color:var(--gold);text-decoration:underline">sign up above</a>, open the app, tap the gift icon at the top right of Home, choose RECEIVE and apply.</p>
       </article>
       <article class="gift-card">
         <i class="ti ti-heart-handshake" aria-hidden="true"></i>

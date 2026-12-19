@@ -95,7 +95,7 @@
     c.from('founding_applications').insert({ user_id: user.id, name: name, message: message }).then(function (r) {
       if (!r.error) {
         fdForm.classList.remove('open');
-        A.flash(fdNote, 'Application received. The Forge Master reads every one and replies by email.', 'ok');
+        A.flash(fdNote, 'Application received. If you are accepted, we will email you with the next steps.', 'ok');
         if (window.forgeTrack) window.forgeTrack('founding_apply', 'web');
       } else if (r.error.code === '23505') {
         fdForm.classList.remove('open');

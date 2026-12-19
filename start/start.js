@@ -22,17 +22,31 @@
   function storeLinks() {
     var ref = (A.attribution().ref || '').slice(0, 8);
     var android = $('androidBtn'), ios = $('iosBtn');
-    var play = S.androidLive ? S.androidStoreUrl : S.androidBetaUrl;
+    var play = S.androidStoreUrl;
     // Play Install Referrer keeps an invite code through the install.
-    if (S.androidLive && ref) play += '&referrer=' + encodeURIComponent('ref=' + ref);
+    if (ref) play += '&referrer=' + encodeURIComponent('ref=' + ref);
     if (play) android.href = play;
     if (S.iosLive && S.iosUrl) ios.href = S.iosUrl;
+  }
+
+  // A visitor who came for a gift (start/#gift) has no web form to fill in: the
+  // application lives in the app. The sign-in round trip can drop the #gift
+  // part of the address, so remember the intent for this tab.
+  try { if (location.hash === '#gift') sessionStorage.setItem('forge_gift', '1'); } catch (e) {}
+  function wantsGift() {
+    var v = null;
+    try { v = sessionStorage.getItem('forge_gift'); } catch (e) {}
+    return location.hash === '#gift' || v === '1';
   }
 
   A.getUser().then(function (user) {
     if (!user) return;
     out.hidden = true; inn.hidden = false;
     storeLinks();
+    if (wantsGift()) {
+      var gn = $('giftNext');
+      if (gn) { gn.hidden = false; gn.scrollIntoView({ block: 'center' }); }
+    }
     A.recordWaitlist(user);
     if (window.forgeTrack) window.forgeTrack('signup_done', (user.app_metadata && user.app_metadata.provider) || 'oauth');
     A.giftQueue().then(function (n) {

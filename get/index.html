@@ -7,12 +7,12 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Get The Forge for iPhone and Android</title>
-  <meta name="description" content="Get The Forge, the goal and discipline app for Muslims, on iPhone or Android. Join the beta from this page, then sign in with the same account.">
+  <meta name="description" content="Get The Forge, the goal and discipline app for Muslims, on iPhone or Android. Live on Google Play for Android; iPhone is coming soon.">
   <link rel="canonical" href="https://jointheforge.app/get/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jointheforge.app/get/" />
   <meta property="og:title" content="Get The Forge for iPhone and Android" />
-  <meta property="og:description" content="Get The Forge, the goal and discipline app for Muslims, on iPhone or Android. Join the beta from this page, then sign in with the same account." />
+  <meta property="og:description" content="Get The Forge, the goal and discipline app for Muslims, on iPhone or Android. Live on Google Play for Android; iPhone is coming soon." />
   <meta property="og:image" content="https://jointheforge.app/assets/feature-graphic.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -60,12 +60,10 @@
     <p class="fx-in fx-d1">The app that hates being used. Discipline, made real.</p>
 
     <!-- Every in-app share links here, so where people land is decided on the
-         website, never in an app build. During the beta: iPhone goes to the
-         public TestFlight link; Android goes to Google Play (open testing from
-         2026-10-27, so the listing is public and the install referrer carries
-         the invite code). At public launch, set the App Store URL. -->
-    <a class="btn" id="androidBtn" data-store="https://play.google.com/store/apps/details?id=com.theforge.app" href="https://play.google.com/apps/testing/com.theforge.app">Android: join the beta on Google Play</a>
-    <a class="btn ghost" id="iosBtn" data-store="https://testflight.apple.com/join/Myg3b4HA" href="../">iPhone: join the beta on TestFlight</a>
+         website, never in an app build. iPhone goes to the public TestFlight link until the App Store listing is live; Android goes to the public Google Play listing (the install referrer carries the invite code). When the iPhone app is on the App Store, set the URL in assets/stores.js.
+    -->
+    <a class="btn" id="androidBtn" data-store="https://play.google.com/store/apps/details?id=com.theforge.app" href="https://play.google.com/store/apps/details?id=com.theforge.app">Download for Android on Google Play</a>
+    <a class="btn ghost" id="iosBtn" data-store="https://testflight.apple.com/join/Myg3b4HA" href="../">iPhone: coming soon. Join the beta on TestFlight</a>
 
     <div class="ref" id="refBox" hidden>
       Your invite code, enter it during onboarding:
@@ -74,49 +72,7 @@
   </div>
 
   <script src="../assets/stores.js"></script>
-  <script>
-    (function () {
-      // LIVE flags: flip to true when each store listing is public.
-      // The flags and store URLs now live in assets/stores.js, shared with /start/
-      // and /membership/. Flip them there.
-      var ST = window.FORGE_STORES || {};
-      var ANDROID_LIVE = !!ST.androidLive;
-      var IOS_LIVE = !!ST.iosLive;
-
-      var params = new URLSearchParams(location.search);
-      var ref = (params.get('ref') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
-      if (ref) {
-        document.getElementById('refBox').hidden = false;
-        document.getElementById('refCode').textContent = ref;
-      }
-
-      var androidBtn = document.getElementById('androidBtn');
-      var iosBtn = document.getElementById('iosBtn');
-
-      if (ANDROID_LIVE) {
-        var playUrl = ST.androidStoreUrl || androidBtn.getAttribute('data-store');
-        // Play Install Referrer keeps the invite code through install.
-        if (ref) playUrl += '&referrer=' + encodeURIComponent('ref=' + ref);
-        androidBtn.href = playUrl;
-        androidBtn.textContent = 'Get it on Google Play';
-      } else {
-        // Beta: the waitlist signup carries the invite code into ref_code.
-        // Open testing: Google's join page works for any Google account.
-        androidBtn.href = ST.androidBetaUrl || 'https://play.google.com/apps/testing/com.theforge.app';
-        androidBtn.textContent = 'Android: join the beta on Google Play';
-      }
-      if (IOS_LIVE && (ST.iosUrl || iosBtn.getAttribute('data-store'))) {
-        iosBtn.href = ST.iosUrl || iosBtn.getAttribute('data-store');
-      }
-
-      // Auto-forward when we can tell the platform AND that store is live.
-      var ua = navigator.userAgent || '';
-      if (ANDROID_LIVE && /Android/i.test(ua)) location.replace(androidBtn.href);
-      // With an invite code, stay so they can see and copy it (TestFlight has no
-      // install referrer to carry it for them).
-      else if (IOS_LIVE && !ref && /iPhone|iPad|iPod/i.test(ua)) location.replace(iosBtn.href);
-    })();
-  </script>
+  <script src="get.js"></script>
   <script src="../assets/fx.js"></script>
   <script type="module" src="../assets/hero3d.js"></script>
   <script src="../track.js" defer></script>

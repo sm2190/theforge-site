@@ -1,10 +1,9 @@
 /* THE FORGE: store links, one place. Read by /get/, /start/ and /membership/.
-   Flip androidLive to true once the Play listing page is public, and set
-   iosUrl to the App Store URL at public launch (it is TestFlight until then). */
+   Android is live on Google Play (owner 2026-11-27). iPhone is coming soon:
+   iosUrl stays the public TestFlight beta until the App Store listing is live. */
 window.FORGE_STORES = {
-  androidLive: false,
+  androidLive: true,
   iosLive: true,
   androidStoreUrl: 'https://play.google.com/store/apps/details?id=com.theforge.app',
-  androidBetaUrl: 'https://play.google.com/apps/testing/com.theforge.app',
   iosUrl: 'https://testflight.apple.com/join/Myg3b4HA'
 };

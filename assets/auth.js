@@ -156,11 +156,23 @@
   function wireButtons(root, msgEl) {
     mountGoogle(root, msgEl);
     root.querySelectorAll('[data-provider]').forEach(function (b) {
+      // Apple on the web is not set up yet: show it plainly as unavailable
+      // (disabled, with its label) so Google is the obvious route.
+      if (b.getAttribute('data-provider') === 'apple' && !APPLE_WEB_READY) {
+        b.disabled = true;
+        b.setAttribute('aria-disabled', 'true');
+        b.textContent = '';
+        var ic = document.createElement('i');
+        ic.className = 'ti ti-brand-apple'; ic.setAttribute('aria-hidden', 'true');
+        b.appendChild(ic);
+        b.appendChild(document.createTextNode('Apple sign-in opens soon'));
+        return;
+      }
       b.addEventListener('click', function () {
         var p = b.getAttribute('data-provider');
         if (window.forgeTrack) window.forgeTrack('signup_click', p);
         signIn(p).then(function (r) {
-          if (r.appleUnavailable) flash(msgEl, 'Apple sign-up on the web opens soon. Use Google here, or download the app and choose Sign in with Apple there.', 'err');
+          if (r.appleUnavailable) flash(msgEl, 'Apple sign-in opens soon. Use Google here, or download the app and choose Sign in with Apple there.', 'err');
           else if (r.error) flash(msgEl, 'Could not start sign-in. Try again in a minute.', 'err');
         });
       });

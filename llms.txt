@@ -24,7 +24,7 @@ Muslims who set goals and then drift: people who want to build discipline, cut p
 - Payments are made on the website (Stripe), not inside the apps. Cancel any time from the billing portal.
 
 ## Availability
-iPhone and Android. As of November 2026 the apps are in beta (TestFlight on iPhone, Google Play testing on Android) and in store review. The download page routes you to the right place for your phone.
+iPhone and Android. The Android app is live on Google Play (https://play.google.com/store/apps/details?id=com.theforge.app). The iPhone app is coming soon to the App Store; until then it is on TestFlight. The download page routes you to the right place for your phone.
 
 ## Pages
 - [Start free: sign up, 14 days, no card](https://jointheforge.app/start/)
