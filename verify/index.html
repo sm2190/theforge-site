@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'" />
   <script src="../assets/frame-guard.js"></script>
   <!-- The URL carries a one-time token: never send it on as a referrer. -->
   <meta name="referrer" content="no-referrer" />
@@ -37,15 +37,6 @@
     <a class="btn" id="openApp" href="theforge://verify">OPEN THE FORGE</a>
     <p class="small">Or open The Forge, go to Membership, and enter the 6-digit code from the email.</p>
   </main>
-  <script>
-    // Pass the one-time token on to the app (custom scheme). Only a short
-    // URL-safe token is accepted; anything else is ignored.
-    (function () {
-      var t = new URLSearchParams(location.search).get('t') || '';
-      if (/^[A-Za-z0-9_-]{16,64}$/.test(t)) {
-        document.getElementById('openApp').href = 'theforge://verify?t=' + encodeURIComponent(t);
-      }
-    })();
-  </script>
+  <script src="verify.js"></script>
 </body>
 </html>

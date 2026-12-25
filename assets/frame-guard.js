@@ -1,4 +1,10 @@
 /**
+ * Tells fx.css that scripts run. It lives here and not inline because the
+ * page policy (CSP script-src 'self') refuses every inline script.
+ */
+document.documentElement.classList.add('js');
+
+/**
  * THE FORGE: clickjacking guard.
  *
  * GitHub Pages cannot send the X-Frame-Options or CSP frame-ancestors
