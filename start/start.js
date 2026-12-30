@@ -21,12 +21,11 @@
 
   function storeLinks() {
     var ref = (A.attribution().ref || '').slice(0, 8);
-    var android = $('androidBtn'), ios = $('iosBtn');
+    var android = $('androidBtn');
     var play = S.androidStoreUrl;
     // Play Install Referrer keeps an invite code through the install.
     if (ref) play += '&referrer=' + encodeURIComponent('ref=' + ref);
     if (play) android.href = play;
-    if (S.iosLive && S.iosUrl) ios.href = S.iosUrl;
   }
 
   // A visitor who came for a gift (start/#gift) has no web form to fill in: the

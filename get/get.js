@@ -21,9 +21,9 @@
   androidBtn.href = playUrl;
   androidBtn.textContent = 'Download for Android on Google Play';
 
-  if (IOS_LIVE && (ST.iosUrl || iosBtn.getAttribute('data-store'))) {
-    iosBtn.href = ST.iosUrl || iosBtn.getAttribute('data-store');
-  }
+  // Until the App Store listing is live, iPhone visitors get a page that explains TestFlight first:
+  // sent straight there, people did not know what they were looking at (owner 2026-12-30).
+  if (IOS_LIVE && /apps\.apple\.com/.test(ST.iosUrl || '')) iosBtn.href = ST.iosUrl;
 
   // Auto-forward when we can tell the platform AND that store is live.
   var ua = navigator.userAgent || '';

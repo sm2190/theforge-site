@@ -87,3 +87,20 @@
 .top-bar b { font-family: 'Anton', 'Inter', sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .5px; font-size: 18px; margin-right: 6px; }
 @media (max-width: 960px) { .top-bar { display: block; } }
 .ms-grid .btn, .gift-grid .btn { white-space: normal; }
+
+/* iPhone: App Store not open yet. The grey badge is a sign, never a link. */
+.soon-badge { display: inline-flex; align-items: center; gap: 9px; text-align: left; color: #9CA3AF; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 9px 15px; margin-bottom: 26px; }
+.soon-badge .ti { font-size: 22px; }
+.soon-badge small { display: block; font-size: 11px; }
+.soon-badge b { font-size: 13px; font-weight: 600; }
+.stores .soon-badge { margin-bottom: 0; }
+.try-iphone { flex-basis: 100%; min-height: 44px; display: inline-flex; align-items: center; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+.stores-lg .try-iphone { justify-content: center; }
+.join-steps { gap: 22px; }
+.join-steps .btn { display: flex; justify-content: center; margin-top: 12px; min-height: 48px; white-space: normal; text-align: center; }
+.qr { margin: 34px auto 26px; }
+.qr[hidden] { display: none; }
+.qr img { display: block; margin: 0 auto; border-radius: 16px; }
+.qr figcaption { color: var(--muted); font-size: 14px; margin-top: 12px; }
+.page-lead.small { font-size: 14px; }
+.page-lead.small a { color: var(--gold); text-decoration: underline; }
