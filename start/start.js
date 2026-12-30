@@ -1,7 +1,7 @@
 /* THE FORGE: /start/ sign-up page. Google or Apple through Supabase Auth. */
 (function () {
   'use strict';
-  var A = window.ForgeAuth, S = window.FORGE_STORES || {};
+  var A = window.ForgeAuth;
   var $ = function (id) { return document.getElementById(id); };
   var out = $('stOut'), inn = $('stIn'), msg = $('stMsg');
 
@@ -20,12 +20,10 @@
   A.wireButtons($('authBtns'), msg);
 
   function storeLinks() {
-    var ref = (A.attribution().ref || '').slice(0, 8);
-    var android = $('androidBtn');
-    var play = S.androidStoreUrl;
-    // Play Install Referrer keeps an invite code through the install.
-    if (ref) play += '&referrer=' + encodeURIComponent('ref=' + ref);
-    if (play) android.href = play;
+    // The sign-in round trip drops the address, so the invite code comes from this tab's memory.
+    var ref = (A.attribution().ref || '').slice(0, 8), play = window.ForgePath.playUrl();
+    if (ref && !window.ForgePath.ref) play = play.replace('&referrer=', '&referrer=' + encodeURIComponent('ref=' + ref + '&'));
+    $('androidBtn').href = play;
   }
 
   // A visitor who came for a gift (start/#gift) has no web form to fill in: the

@@ -103,8 +103,18 @@
     input:focus { box-shadow:0 0 0 4px rgba(250,204,21,.14); }
     button { border-radius:10px; box-shadow:0 10px 34px rgba(245,158,11,.28); transition:transform .35s cubic-bezier(.87,0,.13,1), box-shadow .35s; }
     button:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 14px 44px rgba(245,158,11,.42); }
-    .launch-banner { display:block; background:var(--gold); color:#000; border-radius:12px; padding:14px 18px; margin:0 0 22px; font-size:14px; font-weight:600; text-decoration:none; box-shadow:0 10px 34px rgba(245,158,11,.3); }
-    .launch-banner b { font-weight:900; }
+    .get { display:flex; align-items:center; justify-content:center; min-height:62px; padding:14px 20px; margin:0 0 12px; border-radius:16px; background:var(--gold); color:#000;
+      font-weight:900; font-size:18px; letter-spacing:.3px; text-decoration:none; box-shadow:0 10px 34px rgba(245,158,11,.3); transition:transform .3s, box-shadow .3s; }
+    .get:hover { transform:translateY(-2px); box-shadow:0 14px 44px rgba(245,158,11,.42); }
+    .get:focus-visible, .tools a:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+    .or { font-family:'Inter',system-ui,sans-serif; font-size:15px; font-weight:700; margin:34px 0 14px; color:var(--ink); }
+    .tools { display:grid; gap:10px; text-align:left; margin-bottom:34px; }
+    .tools a { display:block; padding:16px 18px; border:1px solid var(--line); border-radius:18px; background:rgba(255,255,255,.035); color:var(--ink); text-decoration:none; transition:border-color .25s; }
+    .tools a:hover { border-color:rgba(250,204,21,.5); }
+    .tools b { display:block; font-size:16px; color:var(--gold); margin-bottom:4px; }
+    .tools span { font-size:14px; line-height:1.5; color:#C7C2B6; }
+    #wlBtn { background:transparent; color:var(--gold); border:1px solid rgba(250,204,21,.5); box-shadow:none; }
+    .or2 { font-size:14px; font-weight:600; color:#C7C2B6; margin-bottom:12px; }
     @media (max-width:520px) { form { flex-direction:column; } }
   </style>
 </head>
@@ -118,8 +128,7 @@
       <img class="fallback" src="../assets/app-icon.png" alt="" />
     </div>
 
-    <a class="launch-banner fx-in" href="../start/" data-track="join_to_start">The Forge is open. <b>14 days free, no card.</b> Sign up with Google or Apple &rarr;</a>
-    <p class="kicker fx-in">14 days free</p>
+    <p class="kicker fx-in">14 days free. No card.</p>
     <h1 class="split">The app that <span class="gold">hates</span> being used.</h1>
     <p class="lead fx-in fx-d1">
       Focus that locks your phone. Nights it guards while you sleep.
@@ -127,21 +136,33 @@
     </p>
     <p class="versus fx-in fx-d1">You vs You</p>
 
+    <a class="get fx-in fx-d1" href="../get/" data-get data-track="join_get_app">Get The Forge free</a>
+    <p class="note" data-get-note>Android on Google Play. iPhone through Apple&rsquo;s TestFlight for now.</p>
 
-    <form id="wlForm" class="fx-in fx-d3" novalidate>
-      <input type="email" id="wlEmail" placeholder="your@email.com" autocomplete="email" required aria-label="Email address">
-      <button type="submit" id="wlBtn">Claim my place</button>
+    <h2 class="or">Not ready? Take one of these. They are free.</h2>
+    <nav class="tools" aria-label="Free tools">
+      <a href="../gap/" data-track="join_tool_gap"><b>The Gap Test</b><span>30 seconds. Shows the hours you really give to the goal you talk about.</span></a>
+      <a href="../creed/" data-track="join_tool_creed"><b>Write Your Creed</b><span>10 minutes. Who you want to become, why, and what staying the same costs you.</span></a>
+      <a href="../sabr/" data-track="join_tool_sabr"><b>The Sabr Fort</b><span>Ten walls between you and the sin, from Imam Ibn al-Qayyim, with a drill for each.</span></a>
+    </nav>
+
+    <p class="or2" id="mailT">Want the link by email instead?</p>
+    <form id="wlForm" novalidate>
+      <input type="email" id="wlEmail" placeholder="your@email.com" autocomplete="email" required aria-labelledby="mailT">
+      <button type="submit" id="wlBtn">Send it to me</button>
     </form>
-    <p class="note" id="wlMsg"><span id="wlCount">No card needed.</span></p>
+    <p class="note" id="wlMsg"><span id="wlCount"></span></p>
 
     <p class="foot">
-      We email you the link to get the app. No spam.<br>
+      No spam. One click and you are out.<br>
       <a href="../" data-track="footer_see_how">See how The Forge works &rarr;</a>
     </p>
   </main>
 
   <script src="../assets/fx.js"></script>
   <script type="module" src="../assets/hero3d.js"></script>
+  <script src="../assets/stores.js"></script>
+  <script src="../assets/path.js"></script>
   <script src="../track.js" defer></script>
   <script src="join.js"></script>
 </body>

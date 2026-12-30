@@ -15,10 +15,8 @@
   var androidBtn = document.getElementById('androidBtn');
   var iosBtn = document.getElementById('iosBtn');
 
-  var playUrl = ST.androidStoreUrl || androidBtn.getAttribute('data-store');
-  // Play Install Referrer keeps the invite code through install.
-  if (ref) playUrl += '&referrer=' + encodeURIComponent('ref=' + ref);
-  androidBtn.href = playUrl;
+  // The invite code and the platform travel with the install (assets/path.js).
+  androidBtn.href = window.ForgePath.playUrl();
   androidBtn.textContent = 'Download for Android on Google Play';
 
   // Until the App Store listing is live, iPhone visitors get a page that explains TestFlight first:

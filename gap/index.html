@@ -164,19 +164,23 @@
           It is that nothing forces the session to happen on the days you do not
           feel like it. That is the part The Forge does.
         </p>
+        <a class="btn" href="../get/" data-get data-track="gap_get_app" style="display:flex;align-items:center;justify-content:center;min-height:54px;text-decoration:none">Get The Forge free</a>
+        <p class="fineprint" data-get-note style="margin:12px 0 22px">14 days free, no card. Android on Google Play, iPhone through Apple’s TestFlight for now.</p>
         <form id="wlForm">
           <div class="fld">
-            <label for="wlEmail">Get The Forge</label>
+            <label for="wlEmail">Or send the link to my email</label>
             <input type="email" id="wlEmail" placeholder="you@email.com" autocomplete="email" />
           </div>
-          <button class="btn" type="submit" data-track="gap_waitlist">Claim my place</button>
+          <button class="btn" type="submit" data-track="gap_waitlist" style="background:transparent;color:var(--gold);border:1px solid rgba(250,204,21,.5)">Send it to me</button>
         </form>
         <p class="wl-note" id="wlMsg"></p>
-        <p class="fineprint">Free for 14 days. No card. We email you the link.</p>
+        <p class="fineprint">We email you the link. One click and you are out.</p>
       </div>
     </div>
   </main>
 
+  <script src="../assets/stores.js"></script>
+  <script src="../assets/path.js"></script>
   <script src="../track.js" defer></script>
   <!-- motion.dev (MIT), vendored so the script-src 'self' CSP admits it. -->
   <script src="../assets/motion.min.js"></script>

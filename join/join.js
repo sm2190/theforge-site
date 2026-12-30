@@ -13,9 +13,9 @@
     msg.className = 'note ok';
     msg.textContent = text + ' ';
     var a = document.createElement('a');
-    a.href = '../start/';
+    a.href = window.ForgePath ? window.ForgePath.storeUrl() : '../get/';
     a.style.color = 'inherit';
-    a.textContent = 'Start your 14 days now';
+    a.textContent = 'Or get the app now';
     msg.appendChild(a);
   }
 
@@ -74,7 +74,7 @@
     }).catch(function () {
       msg.className = 'note err';
       msg.textContent = 'Something broke. Try again in a minute.';
-      btn.disabled = false; btn.textContent = 'Claim my place';
+      btn.disabled = false; btn.textContent = 'Send it to me';
       track('wl_error', 'network');
     });
   });

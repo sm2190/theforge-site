@@ -168,8 +168,8 @@
       if (r.ok || r.status === 409) {
         msg.className = 'wl-note ok';
         msg.textContent = r.status === 409
-          ? 'Already on the list. Check your inbox for the beta invite.'
-          : 'You are in. Check your inbox: the beta invite is on its way.';
+          ? 'You are already on the list. The button above takes you to the app.'
+          : 'Done. The link is on its way to your inbox.';
         form.style.display = 'none';
       } else if (r.status === 429 || r.status === 400) {
         throw new Error('rate');
@@ -177,7 +177,7 @@
     }).catch(function () {
       msg.className = 'wl-note err';
       msg.textContent = 'Something broke. Try again in a minute.';
-      btn.disabled = false; btn.textContent = 'Get the beta';
+      btn.disabled = false; btn.textContent = 'Send it to me';
     });
   });
 })();
