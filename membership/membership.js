@@ -99,7 +99,7 @@
         if (window.forgeTrack) window.forgeTrack('founding_apply', 'web');
       } else if (r.error.code === '23505') {
         fdForm.classList.remove('open');
-        A.flash(fdNote, 'You have already applied. The Forge Master will reply by email.', 'ok');
+        A.flash(fdNote, 'You have already applied. The founder will reply by email.', 'ok');
       } else {
         $('fdSend').disabled = false;
         A.flash(fdNote, 'Something broke. Try again in a minute.', 'err');
@@ -129,7 +129,7 @@
     A.client().from('founding_applications').select('status').eq('user_id', u.id).maybeSingle().then(function (r) {
       if (r && r.data) {
         fdOpen.style.display = 'none';
-        A.flash(fdNote, r.data.status === 'approved' ? 'Approved. Check your email for the next step.' : 'Application received. The Forge Master will reply by email.', 'ok');
+        A.flash(fdNote, r.data.status === 'approved' ? 'Approved. Check your email for the next step.' : 'Application received. The founder will reply by email.', 'ok');
       }
     });
     A.giftQueue().then(function (n) {

@@ -19,12 +19,12 @@ Muslims who set goals and then drift: people who want to build discipline, cut p
 ## Pricing
 - 14-day free trial, no card.
 - The Iron Standard: $10 per month or $102 per year.
-- The Founding 20: $20 per month or $240 per year, by application, limited cohort, with coaching and a 12-week masterclass from the Forge Master.
+- The Founding 20: $20 per month or $240 per year, by application, limited cohort, with coaching and a 12-week masterclass from the founder.
 - Gifts are available for people who cannot afford it.
 - Payments are made on the website (Stripe), not inside the apps. Cancel any time from the billing portal.
 
 ## Availability
-iPhone and Android. The Android app is live on Google Play (https://play.google.com/store/apps/details?id=com.theforge.app). The iPhone app is coming soon to the App Store; until then it is on TestFlight. The download page routes you to the right place for your phone.
+iPhone and Android. The Android app is off Google Play since 31 December 2026 while Google reviews the developer name; installed copies keep working. The iPhone app is coming soon to the App Store; until then it is on TestFlight. The download page routes you to the right place for your phone.
 
 ## Pages
 - [Start free: sign up, 14 days, no card](https://jointheforge.app/start/)

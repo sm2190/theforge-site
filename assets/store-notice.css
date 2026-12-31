@@ -1,0 +1,5 @@
+/* Shown only while Google Play is paused (assets/store-notice.js). */
+.store-notice { box-sizing: border-box; width: min(1180px, calc(100% - 32px)); margin: 16px auto; padding: 14px 18px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 16px; background: rgba(255, 255, 255, .06); color: #fff; font: 400 15px/1.5 Inter, system-ui, sans-serif; text-align: left; position: relative; z-index: 2; }
+.store-notice p { margin: 0; color: inherit; font: inherit; max-width: none; }
+.store-notice p + p { margin-top: 6px; }
+.store-notice a { display: inline-block; padding: 6px 0; color: #FACC15; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

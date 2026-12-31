@@ -42,7 +42,7 @@
       else if (src || ref) a.href = keep(h);
     });
     document.querySelectorAll('[data-get-note]').forEach(function (n) {
-      if (android) n.textContent = 'Opens Google Play. 14 days free, no card.';
+      if (android) n.textContent = S.androidLive ? 'Opens Google Play. 14 days free, no card.' : 'Google Play is paused while Google reviews our developer name.';
       else if (iphone) n.textContent = 'Two taps through Apple’s TestFlight while the App Store version is on its way. 14 days free, no card.';
     });
   }
